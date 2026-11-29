@@ -120,4 +120,5 @@
     <string name="perm_exact_body">Allow this so exam and countdown reminders arrive on time. Everything else keeps working without it.</string>
     <string name="perm_exact_open">Open settings</string>
     <string name="perm_later">Later</string>
+    <string name="wdg_tomorrow">Tomorrow</string>
 </resources>
