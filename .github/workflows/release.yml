@@ -2,39 +2,38 @@ name: Signed release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   publish:
+    # Without signing material there is nothing to publish; skip instead of failing.
+    if: ${{ vars.ANDROID_RELEASE_CERT_SHA256 != '' }}
     runs-on: ubuntu-latest
     environment: release
     permissions:
       contents: write
+    env:
+      TZ: Asia/Shanghai
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT}"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-35" "build-tools;35.0.0" >/dev/null
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
       - name: Test course import
         run: node --test tests/*.js
-      - name: Bundle configured GitHub avatar
-        run: |
-          node <<'JS'
-          const fs=require('node:fs'),vm=require('node:vm'); const scope={window:{}};
-          vm.runInNewContext(fs.readFileSync('app/src/main/assets/config.js','utf8'),scope);
-          const username=scope.window.CAMPUS?.githubUsername;
-          if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(username||'')) process.exit(0);
-          (async()=>{
-            const response=await fetch(`https://github.com/${username}.png?size=256`,{redirect:'error',signal:AbortSignal.timeout(10000),headers:{'User-Agent':'Weiran-Release-Builder'}});
-            if (!response.ok || !/^image\/(png|jpeg|webp)$/.test(response.headers.get('content-type')||'')) throw Error('Configured GitHub avatar request failed');
-            const bytes=Buffer.from(await response.arrayBuffer()); if(bytes.length<128||bytes.length>1048576) throw Error('Avatar size is out of range');
-            fs.writeFileSync('app/src/main/assets/developer-avatar.png',bytes);
-          })().catch(error=>{console.error(error.message);process.exit(1)});
-          JS
       - name: Bind repository and check version
         run: |
           node <<'JS'
@@ -66,10 +65,10 @@ jobs:
           : "${TRUSTED_CERT:?release environment ANDROID_RELEASE_CERT_SHA256 is required}"
           trap 'rm -f "$RUNNER_TEMP/release.jks"' EXIT
           printf %s "$STORE" | base64 --decode > "$RUNNER_TEMP/release.jks"
-          "$APKSIGNER" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out hmu-pocket.apk app/build/outputs/apk/release/app-release-unsigned.apk
-          sha256sum hmu-pocket.apk > SHA256SUMS
-          python3 tools/verify_release.py hmu-pocket.apk --sums SHA256SUMS --trusted-cert "$TRUSTED_CERT" --apksigner-jar "$SIGNER_JAR" > VERIFICATION.txt
+          "$APKSIGNER" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out weiran.apk app/build/outputs/apk/release/app-release-unsigned.apk
+          sha256sum weiran.apk > SHA256SUMS
+          python3 tools/verify_release.py weiran.apk --sums SHA256SUMS --trusted-cert "$TRUSTED_CERT" --apksigner-jar "$SIGNER_JAR" > VERIFICATION.txt
       - name: Publish APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" hmu-pocket.apk SHA256SUMS VERIFICATION.txt --verify-tag --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" weiran.apk SHA256SUMS VERIFICATION.txt --verify-tag --generate-notes
