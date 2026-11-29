@@ -154,6 +154,23 @@ window.Effects = (() => {
   });
   window.addEventListener('xk:weather-preview-end',()=>{clearTimeout(previewTimer);previewTimer=0;preview=null;renderBadge();render()});
   window.addEventListener('xk:power-save',e=>{powerSave=e.detail===true;render()});
+  const FLAKE = 'M12 2v20M3.5 7l17 10M3.5 17l17-10M12 6l-2.8-2.8M12 6l2.8-2.8M12 18l-2.8 2.8M12 18l2.8 2.8M6.4 9.6L5 6M6.4 9.6l3.4.3M17.6 14.4L19 18M17.6 14.4l-3.4-.3M6.4 14.4L5 18M6.4 14.4l3.4-.3M17.6 9.6L19 6M17.6 9.6l-3.4.3';
+  function flake(size) {
+    if (typeof document.createElementNS !== 'function') return null;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', size);
+    svg.setAttribute('height', size);
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', FLAKE);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.6');
+    path.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(path);
+    return svg;
+  }
   function particle(index, mode) {
     const p = document.createElement('i');
     const depth = index % 3;
@@ -169,6 +186,7 @@ window.Effects = (() => {
     // Per-flake rotation and soft halo: identical spins make snow look printed.
     p.style.setProperty('--spin',(5 + (index % 5) * 1.7 + Math.random()*3).toFixed(1)+'s');
     p.style.setProperty('--spin-dir',index%2?'reverse':'normal');
+    if (mode === 'snow') { const svg = flake(Number.parseFloat(p.style.getPropertyValue('--size')) * 2.2); if (svg) p.appendChild(svg); }
     p.style.setProperty('--glow',(1.5+depth*2+Math.random()*1.5).toFixed(1)+'px');
     if (mode === 'snow') {
       p.style.setProperty('--size',(4 + depth*3.6 + Math.random()*2).toFixed(1)+'px');
