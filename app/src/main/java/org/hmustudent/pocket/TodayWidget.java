@@ -110,11 +110,13 @@ public class TodayWidget extends AppWidgetProvider {
         boolean invalid;
         Day(int weekday) { this.weekday = weekday; }
     }
-    static Day snapshot(String json, Calendar now) { return snapshot(json, now, true); }
-    private static Day snapshot(String json, Calendar now, boolean allowTomorrow) {
-        int weekday = (now.get(Calendar.DAY_OF_WEEK) + 5) % 7;
+    static Day snapshot(String json, Calendar now) { return snapshot(json, now, now, true); }
+    /** `day` decides which date is rendered; `clock` decides what already ended. They differ
+     *  when the widget rolls over to a later day and must not drop that day's morning lessons. */
+    private static Day snapshot(String json, Calendar day, Calendar clock, boolean allowTomorrow) {
+        int weekday = (day.get(Calendar.DAY_OF_WEEK) + 5) % 7;
         Day result = new Day(weekday);
-        result.date = String.format(Locale.ROOT, "%04d-%02d-%02d", now.get(Calendar.YEAR), now.get(Calendar.MONTH)+1, now.get(Calendar.DAY_OF_MONTH));
+        result.date = String.format(Locale.ROOT, "%04d-%02d-%02d", day.get(Calendar.YEAR), day.get(Calendar.MONTH)+1, day.get(Calendar.DAY_OF_MONTH));
         if (json == null) { result.message = R.string.wdg_sync; return result; }
         boolean empty = true;
         try {
@@ -122,8 +124,8 @@ public class TodayWidget extends AppWidgetProvider {
                 JSONArray days = new JSONArray(json);
                 if (days.length() != 7) throw new JSONException("week length");
                 for (int i = 0; i < 7; i++) {
-                    JSONObject day = days.getJSONObject(i); int n = day.getInt("count");
-                    JSONArray rows = day.getJSONArray("lines");
+                    JSONObject entry = days.getJSONObject(i); int n = entry.getInt("count");
+                    JSONArray rows = entry.getJSONArray("lines");
                     if (n < 0 || rows.length() != Math.min(n, 4)) throw new JSONException("legacy rows");
                     if (n > 0) empty = false;
                     if (i == weekday) result.count = n;
@@ -153,7 +155,7 @@ public class TodayWidget extends AppWidgetProvider {
                     if (DayTimeline.matches(result.date, weekday + 1, courseDate, d)) {
                          JSONArray endClock = clocks == null ? null : clocks.optJSONArray(Integer.toString(end));
                          String syncedEnd = endClock != null && endClock.length() == 2 ? endClock.optString(1) : null;
-                         if (DayTimeline.finished(result.date, syncedEnd, now)) continue;
+                         if (DayTimeline.finished(result.date, syncedEnd, clock)) continue;
                          JSONObject detail = new JSONObject(c.toString());
                          detail.put("displayDate", c.optString("date", result.date));
                          JSONArray first = clocks == null ? null : clocks.optJSONArray(Integer.toString(start));
@@ -179,9 +181,9 @@ public class TodayWidget extends AppWidgetProvider {
         // Once every lesson of today has ended, the widget rolls on to tomorrow's list.
         if (allowTomorrow && result.structured && result.count == 0) {
             for (int ahead = 1; ahead <= 7; ahead++) {
-                Calendar next = (Calendar) now.clone();
+                Calendar next = (Calendar) day.clone();
                 next.add(Calendar.DAY_OF_MONTH, ahead);
-                Day later = snapshot(json, next, false);
+                Day later = snapshot(json, next, clock, false);
                 if (later.structured && later.count > 0) return later;
             }
         }
