@@ -1,0 +1,38 @@
+[
+  {
+    "utc": "2026-11-25T13:13:56.4989407Z",
+    "url": "https://jwweb.hrbmu.edu.cn/",
+    "curlExit": 0,
+    "status_tcp_tls_total_bytes": "200,0.009541,0.133483,0.224318,43604"
+  },
+  {
+    "utc": "2026-11-25T13:13:56.5752520Z",
+    "url": "https://www.taobao.com/",
+    "curlExit": 0,
+    "status_tcp_tls_total_bytes": "200,0.010237,0.238885,0.318174,93269"
+  },
+  {
+    "utc": "2026-11-25T13:13:56.7156144Z",
+    "url": "https://www.yuketang.cn/",
+    "curlExit": 0,
+    "status_tcp_tls_total_bytes": "200,0.010339,0.309614,0.420523,41412"
+  },
+  {
+    "utc": "2026-11-25T13:13:56.9985386Z",
+    "url": "https://xjzx.hrbmu.edu.cn/info/1084/1781.htm",
+    "curlExit": 0,
+    "status_tcp_tls_total_bytes": "200,0.010674,0.159658,0.236115,23643"
+  },
+  {
+    "utc": "2026-11-25T13:14:03.7152711Z",
+    "url": "https://www.5idream.net/",
+    "curlExit": 0,
+    "status_tcp_tls_total_bytes": "200,0.009900,6.972710,7.077203,19098"
+  },
+  {
+    "utc": "2026-11-25T13:14:03.8183441Z",
+    "url": "https://app.chaoxing.com/",
+    "curlExit": 0,
+    "status_tcp_tls_total_bytes": "200,0.010186,7.153544,7.241369,10426"
+  }
+]

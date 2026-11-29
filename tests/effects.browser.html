@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Effects WebView smoke</title>
+<link rel="stylesheet" href="../app/src/main/assets/effects.css">
+<section></section><button id="target" style="position:fixed;top:0;left:0">触摸测试</button><pre id="result"></pre>
+<script>
+const battery = Object.assign(new EventTarget(),{charging:false,level:1});
+Object.defineProperty(navigator,'getBattery',{value:async()=>battery});
+</script><script src="../app/src/main/assets/effects.js"></script><script>
+const check=(label,ok)=>{if(!ok)throw Error(label)};
+const update=(el,v)=>{el.value=v;el.dispatchEvent(new Event(el.type==='range'?'input':'change',{bubbles:true}))};
+const animations=()=>document.getAnimations().filter(a=>a.effect?.target?.matches?.('.xk-effect-layer i'));
+(async()=>{
+ const box=document.querySelector('section'); Effects.apply(); Effects.mount(box); Effects.mount(box);
+ await new Promise(resolve=>setTimeout(resolve,0));
+ const named=k=>box.querySelector(`[name=${k}]`);
+ const mode=named('mode'),wind=named('wind'),preset=named('preset'),density=named('density'),speed=named('speed');
+ check('single panel and labels',box.querySelectorAll('fieldset').length===1 && [...box.querySelectorAll('input,select')].every(el=>el.labels.length===1));
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){update(preset,'orchard');check('reduced motion',!animations().length);document.querySelector('pre').textContent='PASS reduced motion';return}
+ if(!location.hash){
+  check('off initially',mode.value==='off'&&!animations().length);update(preset,'orchard');
+  check('orchard',mode.value==='petals'&&wind.value==='2');
+  let particles=animations().map(a=>a.effect.target);
+  check('petals vary',new Set(particles.map(p=>getComputedStyle(p).opacity)).size>=3&&new Set(particles.map(p=>getComputedStyle(p).borderRadius)).size>=3);
+  check('touch not blocked',particles[0].closest('[aria-hidden=true][inert]')&&document.elementFromPoint(5,5).id==='target');
+  const endpoint=()=>new DOMMatrix(animations()[0].effect.getKeyframes().at(-1).transform).m41;
+  const right=endpoint();update(wind,-2);check('wind reverses',right>0&&endpoint()<0);
+  for(const id of ['ginkgo','seeds','rain','bubbles','confetti']){update(mode,id);check(id+' has scene',document.querySelector('.xk-effect-layer').dataset.mode===id&&animations().length<=24)}
+  update(preset,'ribbon');check('rain preset persists',mode.value==='rain'&&JSON.parse(localStorage.getItem('effects.v1')).wind===-1);
+  update(mode,'ginkgo');check('autumn option removed',![...mode.options].some(o=>/秋叶|Autumn leaves/.test(o.textContent)||o.value==='leaves'));
+  check('theme driven palette',getComputedStyle(document.querySelector('.xk-effect-layer')).getPropertyValue('--fx-ginkgo').includes('var(--theme-warm)'));
+  check('fade transition hook',getComputedStyle(document.querySelector('.xk-effect-layer')).transition.includes('opacity'));
+  const ginkgo=animations().map(a=>a.effect.target).find(p=>p.parentElement.dataset.mode==='ginkgo');
+  check('ginkgo silhouette',getComputedStyle(ginkgo).clipPath.includes('polygon'));
+  update(mode,'bubbles');check('bubble surface',getComputedStyle(animations()[0].effect.target).borderRadius.includes('50%'));
+  update(mode,'confetti');check('confetti shape',getComputedStyle(animations()[0].effect.target).width!=='0px');
+  update(mode,'weather');
+  window.dispatchEvent(new CustomEvent('xk:weather-current',{detail:{code:61,time:'2026-11-26T09:00'}}));
+  check('rain mapped',document.querySelector('.xk-effect-layer').dataset.mode==='rain');
+  window.dispatchEvent(new CustomEvent('xk:weather-preview',{detail:{code:0,time:'2026-11-26T21:00'}}));
+  check('night preview badge',document.querySelector('.xk-effect-layer').dataset.mode==='night'&&document.querySelector('.xk-fx-preview').textContent.includes('逐时预览'));
+  document.querySelector('.xk-fx-preview button').click();check('exit button emits event',!document.querySelector('.xk-fx-preview'));
+  window.dispatchEvent(new CustomEvent('xk:weather-preview',{detail:{code:75,time:'2026-11-26T09:00'}}));check('snow preview',document.querySelector('.xk-effect-layer').dataset.mode==='snow');
+  window.dispatchEvent(new Event('xk:weather-preview-end'));check('preview end',!document.querySelector('.xk-fx-preview')&&document.querySelector('.xk-effect-layer').dataset.mode==='rain');
+  update(mode,'snow');update(speed,5);check('settings stored',JSON.parse(localStorage.getItem('effects.v1')).speed===5);document.querySelector('pre').textContent='PASS';return;
+ }
+ check('settings persist',mode.value==='snow'&&wind.value==='-2'&&speed.value==='5'&&density.value==='4');
+ check('snowflake variants',new Set(animations().map(a=>getComputedStyle(a.effect.target,'::before').content)).size>=3);
+ const many=animations().length;update(density,1);check('density',animations().length>0&&animations().length<many);
+ battery.level=.20;battery.dispatchEvent(new Event('levelchange'));check('low battery pause',!animations().length);
+ Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));
+ battery.charging=true;battery.dispatchEvent(new Event('chargingchange'));check('hidden pause',!animations().length);
+ delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));check('visible resumes',animations().length>0);
+ window.dispatchEvent(new CustomEvent('xk:power-save',{detail:true}));check('power-save pause',!animations().length);
+ window.dispatchEvent(new CustomEvent('xk:power-save',{detail:false}));check('power-save resume',animations().length>0);
+ update(mode,'off');check('off stops',!animations().length);document.querySelector('pre').textContent='PASS';
+})().catch(e=>{document.querySelector('pre').textContent='FAIL '+e.message});
+</script></html>

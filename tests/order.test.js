@@ -1,0 +1,1 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),{normalize}=require('../app/src/main/assets/order.js');test('排序恢复时忽略未知项、去重并补上新增功能',()=>{assert.deepEqual(normalize(['a','b','c'],['b','invalid','b']),['b','a','c']);assert.deepEqual(normalize(['a','b'],null),['a','b'])});
