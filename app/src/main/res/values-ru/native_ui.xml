@@ -120,4 +120,5 @@
     <string name="perm_exact_body">Разрешите, чтобы напоминания о экзаменах и отсчётах приходили вовремя. Остальное работает и без этого.</string>
     <string name="perm_exact_open">Открыть настройки</string>
     <string name="perm_later">Позже</string>
+    <string name="wdg_tomorrow">Завтра</string>
 </resources>
