@@ -1,0 +1,9 @@
+// A local index, built from the visible service cards, so destinations never drift.
+(() => {
+ const page=document.querySelector('#page');
+ function saved(){try{const v=JSON.parse(localStorage.getItem('xingke.pins')||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+ function install(){if(!page.querySelector('.client-link')||page.querySelector('.launchbar'))return;const cards=Array.from(page.querySelectorAll('section.card'));const box=document.createElement('div');box.className='launchbar';const q=document.createElement('input');q.type='search';q.placeholder='搜索课程平台、教务或食堂';q.setAttribute('aria-label','筛选快捷入口');const count=document.createElement('small');count.setAttribute('aria-live','polite');box.append(q,count);cards[0].before(box);cards.forEach((c,i)=>{c.dataset.order=i;const t=c.dataset.serviceKey||c.querySelector('h3').textContent;const pin=document.createElement('button');pin.className='pin';pin.onclick=()=>{const v=saved();localStorage.setItem('xingke.pins',JSON.stringify(v.includes(t)?v.filter(x=>x!==t):[t,...v]));render()};c.append(pin)});
+ function render(){let n=0;const fav=saved(),order=window.FeatureOrder.get('services'),name=c=>c.dataset.serviceKey||c.querySelector('h3').textContent;for(const c of cards.slice().sort((a,b)=>Number(fav.includes(name(b)))-Number(fav.includes(name(a)))||order.indexOf(name(a))-order.indexOf(name(b)))){const t=c.dataset.serviceKey||c.querySelector('h3').textContent, pin=c.querySelector('.pin');const on=fav.includes(t);pin.textContent=on?'已置顶':'置顶';pin.setAttribute('aria-label',(on?'取消置顶':'置顶')+t);pin.setAttribute('aria-pressed',String(on));c.hidden=!(t+c.querySelector('h3').textContent+c.querySelector('p').textContent).toLocaleLowerCase().includes(q.value.trim().toLocaleLowerCase());if(!c.hidden)n++;page.append(c)} count.textContent=n?'显示 '+n+' 项服务':'没有匹配项，试试「教务」或「雨课堂」。'}q.oninput=render;render()}
+ new MutationObserver(install).observe(page,{childList:true});
+
+})();

@@ -1,0 +1,6 @@
+<resources>
+    <style name="XingkeLaunch" parent="XingkeMain">
+        <item name="android:windowSplashScreenBackground">@color/launch_surface</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_icon</item>
+    </style>
+</resources>

@@ -1,0 +1,38 @@
+.wx-chart { min-width:0; max-width:100%; margin-block:1.1rem; color:var(--ink); }
+.wx-chart h4 { margin:0 0 .35rem; }
+.wx-chart .wx-meta { margin:.2rem 0; font-size:.85rem; color:var(--muted); }
+.wx-scroll { overflow-x:auto; max-width:100%; margin-top:.5rem; border:1px solid var(--edge); border-radius:12px; background:var(--surface); }
+.wx-track { position:relative; }
+.wx-linechart { display:block; width:100%; height:96px; }
+.wx-series { stroke:var(--accent); fill:var(--accent); }
+.wx-series polyline { fill:none; stroke-width:2.5; stroke-linejoin:round; }
+.wx-min { stroke:var(--muted); fill:var(--surface); }
+.wx-min polyline { stroke-dasharray:5 3; }
+.wx-wind polyline, .wx-windMax polyline { stroke-dasharray:3 4; stroke-width:2; }
+.wx-windchart .wx-series {stroke:var(--muted); fill:none}
+.wx-windchart {height:74px}
+.wx-linechart + .wx-linechart { border-top:1px solid var(--edge); }
+.wx-axis { display:flex; }
+.wx-chart .wx-point { flex:1 0 0; min-width:0; border-radius:8px; margin:2px; padding:4px 1px; line-height:1.3; min-height:48px; }
+.wx-point span { display:block; }
+.wx-tick { font-size:.88rem; }
+.wx-value { font-size:.78rem; font-variant-numeric:tabular-nums; }
+.wx-marker { display:block; font-size:.68rem; color:var(--accent); font-weight:700; white-space:nowrap; }
+.wx-point[data-historical=true] { opacity:.82; }
+.wx-point:focus-visible { outline:3px solid currentColor; outline-offset:-4px; }
+.wx-chart .wx-detail { margin:.45rem 0; font-size:.92rem; font-weight:650; display:flex; align-items:baseline; gap:.55rem; transition:opacity .18s ease,transform .18s ease; }
+.wx-state { flex:none; color:var(--muted); font-size:.78rem; font-weight:700; }
+.wx-detail-changing { animation:wx-detail-in .22s ease both; }
+.wx-point[data-current=true] { box-shadow:inset 0 0 0 2px var(--accent); font-weight:750; }
+.wx-point[data-current=true]::before { content:'现在'; display:block; font-size:.65rem; line-height:1; color:var(--accent); }
+.wx-point[data-historical=true] { box-shadow:inset 0 0 0 2px var(--muted); }
+.wx-point[data-historical=true]::before { content:'历史'; display:block; font-size:.65rem; line-height:1; color:var(--muted); }
+.wx-point[data-selected=true]:not([data-current=true]) { outline:1px solid var(--accent); outline-offset:-2px; }
+@keyframes wx-detail-in { from { opacity:.55; transform:translateY(2px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce) { .wx-chart .wx-detail { transition:none; } .wx-detail-changing { animation:none; } }
+.wx-chart summary { cursor:pointer; color:var(--accent); padding-block:.45rem; }
+.wx-chart li { margin-block:.3rem; }
+@media (forced-colors:active) { .wx-series { stroke:CanvasText; fill:CanvasText; } .wx-min { fill:Canvas; } }
+
+.wx-icon{font-variant-emoji:emoji;margin-inline-end:.15em}
+.week-head-date{letter-spacing:0}

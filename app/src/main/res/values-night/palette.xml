@@ -1,0 +1,10 @@
+<resources>
+    <color name="xk_base">#141C17</color>
+    <color name="xk_surface">#1C2921</color>
+    <color name="xk_container">#2C4034</color>
+    <color name="xk_ink">#E4EFE6</color>
+    <color name="xk_muted">#B9CDBF</color>
+    <color name="xk_accent">#9AD6AF</color>
+    <color name="xk_on_accent">#103821</color>
+    <color name="xk_edge">#45594B</color>
+</resources>

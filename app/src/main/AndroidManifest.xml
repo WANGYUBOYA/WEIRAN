@@ -1,0 +1,51 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Network access is used by weather and the isolated service browser. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <!-- Package visibility for external services. -->
+    <queries>
+        <package android:name="com.tencent.mm"/><package android:name="com.taobao.taobao"/>
+        <package android:name="com.able.wisdomtree"/>
+        <package android:name="com.chaoxing.mobile"/><package android:name="com.jingcai.apps.iam"/>
+        <intent><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https"/></intent>
+    </queries>
+    <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:icon="@drawable/xingke_icon" android:label="@string/app_name" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <activity android:name=".DeviceInfoActivity" android:exported="false" android:label="@string/diag_label"/>
+        <activity android:name=".StudyAiActivity" android:exported="false" android:label="@string/ai_lab"/>
+        <activity android:name="org.hmustudent.pocket.MainActivity" android:theme="@style/XingkeLaunch" android:exported="true" android:configChanges="keyboardHidden|orientation|screenSize">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <activity android:name="org.hmustudent.pocket.CardSnapshotActivity" android:exported="false" android:process=":services" android:label="@string/snapshot_label"/>
+        <activity android:name="org.hmustudent.pocket.ServiceBrowserActivity" android:exported="false" android:process=":services" android:configChanges="keyboardHidden|orientation|screenSize"/>
+        <receiver android:name=".CountdownReminders" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".TodayWidget" android:exported="false" android:label="@string/widget_legacy_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/><action android:name="org.hmustudent.pocket.WIDGET_BOUNDARY"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/today_widget"/>
+        </receiver>
+        <receiver android:name=".TodayCompactWidget" android:exported="false" android:label="@string/widget_compact_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/><action android:name="org.hmustudent.pocket.WIDGET_BOUNDARY"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/today_compact"/>
+        </receiver>
+        <receiver android:name=".TodayDetailWidget" android:exported="false" android:label="@string/widget_detail_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/><action android:name="org.hmustudent.pocket.WIDGET_BOUNDARY"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/today_detail"/>
+        </receiver>
+        <receiver android:name=".TimelineWidget" android:exported="false" android:label="@string/widget_timeline_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/><action android:name="org.hmustudent.pocket.WIDGET_BOUNDARY"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/timeline_compact"/>
+        </receiver>
+        <receiver android:name=".TimelineDetailWidget" android:exported="false" android:label="@string/widget_timeline_detail_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/><action android:name="org.hmustudent.pocket.WIDGET_BOUNDARY"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/timeline_detail"/>
+        </receiver>
+        <service android:name=".TimelineService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false"/>
+    </application>
+</manifest>

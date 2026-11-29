@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'org.hmustudent.pocket'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'org.hmustudent.pocket'
+        minSdk 24
+        targetSdk 35
+        versionCode 29
+        versionName '0.9.6-preview.2'
+    }
+}

@@ -1,0 +1,26 @@
+:root {
+  --dock-gap: 8px;
+  --dock-bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom, 0px));
+  --dock-height: 80px; /* measured after layout, including wrapped translations */
+  --dock-space: calc(var(--dock-bottom) + var(--dock-height) + 12px);
+  scroll-padding-bottom: var(--dock-space);
+}
+body {padding-bottom: var(--dock-space)}
+nav.bottom-nav {
+  position: fixed; top: auto; bottom: var(--dock-bottom); z-index: 8;
+  left: max(4px, env(safe-area-inset-left, 0px)); right: max(4px, env(safe-area-inset-right, 0px));
+  max-width: 680px; margin: 0 auto; padding: 4px; border-radius: 20px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
+  box-shadow: 0 3px 18px rgba(35,24,37,.16);
+}
+.bottom-nav button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 52px; padding: 5px 1px; border-radius: 15px; color: var(--muted);
+  font-size: clamp(.72rem, 2.9vw, .86rem); line-height: 1.18; overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+.bottom-nav svg {width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round}
+.bottom-nav button[aria-current=page] {background: var(--accent); color: var(--on-accent)}
+.bottom-nav button:focus-visible {outline-offset: -3px; outline-color: currentColor}
+:root[data-dock-keyboard] {--dock-space: 12px}
+:root[data-dock-keyboard] .bottom-nav {visibility: hidden}

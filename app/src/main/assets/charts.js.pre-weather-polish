@@ -1,0 +1,89 @@
+(() => {
+  'use strict';
+  const el = (tag, text, className) => {
+    const n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    if (className) n.className = className;
+    return n;
+  };
+  const step = 76, height = 96;
+  function plot(rows, keys) {
+    const svg = (tag, attrs) => {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
+      return node;
+    };
+    const values = rows.flatMap(row => keys.map(key => row[key]));
+    const min = Math.min(...values), max = Math.max(...values), width = step * rows.length;
+    const y = v => max === min ? height/2 : 12 + (max-v)/(max-min)*(height-24);
+    const graph = svg('svg', {viewBox:`0 0 ${width} ${height}`, 'aria-hidden':'true', focusable:'false', class:'wx-linechart'});
+    keys.forEach(key => {
+      const points = rows.map((r,i) => [(i+0.5)*step, y(r[key])]);
+      const series = svg('g', {class:`wx-series wx-${key}`});
+      series.append(svg('polyline',{points:points.map(p=>p.join(',')).join(' ')}));
+      points.forEach(([cx,cy]) => series.append(svg('circle',{cx,cy,r:3.5})));
+      graph.append(series);
+    });
+    return graph;
+  }
+  function section(rows, daily, timezone, describe, windUnit, slot, preview) {
+    const target=daily?slot.slice(0,10):slot;
+    let initial=rows.findIndex(r=>r.time>=target);
+    if(initial<0) initial=rows.length-1;
+    const title = daily ? '未来 7 天' : '未来 24 小时';
+    const group = el('section', null, 'wx-chart');
+    const windKey=daily?'windMax':'wind', windLabel=daily?'最高风速':'风速';
+    const showWind=windUnit==='m/s' && rows.every(r=>Number.isFinite(r[windKey]) && r[windKey]>=0);
+    const labels = rows.map(r => `${r.time.replace('T', ' ')} · ${describe(r.code)} · ${daily ? `最高 ${r.max} °C / 最低 ${r.min} °C` : `${r.temp} °C`} · ${windLabel}${showWind?` ${r[windKey]} m/s`:'暂无数据'}`);
+    group.append(el('h4', title), el('p', `${timezone} 当地时间 · 气温（°C）`, 'wx-meta'));
+    const legend = daily ? '实线：最高温　虚线：最低温' : '实线：逐小时气温';
+    group.append(el('p', `${legend}${showWind?`；下图：${windLabel}（m/s，独立刻度）`:``} · 横向滑动，点选查看`, 'wx-meta'));
+    const scroll = el('div', null, 'wx-scroll'), track = el('div', null, 'wx-track');
+    track.style.width = `${step * rows.length}px`;
+    const graph = plot(rows, daily ? ['max','min'] : ['temp']);
+    const graphs=[graph];
+    if (showWind) graphs.push(plot(rows,[windKey]));
+    track.append(...graphs);
+    const axis = el('div', null, 'wx-axis'), detail = el('p', labels[initial], 'wx-detail');
+    detail.setAttribute('role','status');detail.setAttribute('aria-atomic','true');
+    const buttons = rows.map((r,i) => {
+      const button = el('button', null, 'wx-point'); button.type = 'button';
+      button.setAttribute('aria-label', labels[i]);button.setAttribute('aria-pressed',i===initial);
+      button.append(el('span',daily ? r.time.slice(5) : r.time.slice(11),'wx-tick'),
+        el('span',daily ? `高 ${r.max}°` : `${r.temp}°`,'wx-value'));
+      if (daily) button.append(el('span',`低 ${r.min}°`,'wx-value'));
+      if (showWind) button.append(el('span',`${r[windKey]} m/s`,'wx-value'));
+      button.addEventListener('click',()=>select(i));
+      return button;
+    });
+    function select(i) {
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+      detail.textContent = labels[i];
+      if(!daily) preview?.(rows[i]);
+    }
+    graphs.forEach(graph=>graph.addEventListener('click', event => {
+      const rect = graph.getBoundingClientRect();
+      if (!rect.width) return;
+      const column = Math.floor((event.clientX - rect.left) * rows.length / rect.width);
+      select(Math.max(0,Math.min(rows.length-1,column)));
+    }));
+    axis.append(...buttons);track.append(axis);scroll.append(track);group.append(scroll,detail);
+    const details = el('details'), list = el('ul');
+    labels.forEach(label => list.append(el('li', label)));
+    details.append(el('summary', '查看文字预报'), list);
+    group.append(details);
+    return {group,position(){scroll.scrollLeft=Math.max(0,(initial+0.5)*step-(scroll.clientWidth||step)/2);}};
+  }
+  function mount(output, reading, describe, slot="", preview) {
+    try {
+      const {hourly, daily, timezone} = reading;
+      if (typeof timezone !== 'string' || !timezone || typeof describe !== 'function' ||
+          !Array.isArray(hourly) || hourly.length !== 24 || !hourly.every(r => r && Number.isFinite(r.temp) && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(r.time) && Number.isInteger(r.code)) ||
+          !Array.isArray(daily) || daily.length !== 7 || !daily.every(r => r && Number.isFinite(r.min) && Number.isFinite(r.max) && r.min <= r.max && /^\d{4}-\d\d-\d\d$/.test(r.time) && Number.isInteger(r.code))) return false;
+      const panels=[section(hourly,false,timezone,describe,reading.windUnit,slot,preview),section(daily,true,timezone,describe,reading.windUnit,slot)];
+      output.replaceChildren(...panels.map(p=>p.group)); panels.forEach(p=>p.position());
+      return true;
+    } catch (_) { return false; }
+  }
+  window.WeatherCharts = Object.freeze({mount});
+})();

@@ -1,0 +1,10 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/widget_panel" android:padding="5dp">
+    <TextView android:id="@+id/timeline_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/widget_timeline_title" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/timeline_hint" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/widget_hint" android:textColor="#B8E6D7" android:textSize="10sp"/>
+    <ListView android:id="@+id/timeline_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:divider="#44638276" android:dividerHeight="1dp" android:scrollbars="vertical"/>
+</LinearLayout>

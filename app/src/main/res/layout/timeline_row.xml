@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/timeline_row_root" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="?android:attr/selectableItemBackground"
+    android:paddingTop="3dp" android:paddingBottom="3dp" android:baselineAligned="false">
+    <LinearLayout android:layout_width="46dp" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/timeline_period" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/timeline_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#B8E6D7" android:textSize="10sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/timeline_course" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/timeline_room" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#D9EDE8" android:textSize="11sp"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,69 @@
+.root-theme {
+  position: fixed;
+  z-index: 30;
+  inset: auto 12px calc(76px + env(safe-area-inset-bottom)) 12px;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 16px;
+  color: #e7f1e9;
+  background: #18231d;
+  border: 1px solid #65836d;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px #0005;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+.root-theme h2 { margin: 0 0 8px; font-size: 18px; }
+.root-theme p { margin: 8px 0 12px; }
+.root-theme__glyph {
+  margin: 0;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  color: #a9d6ae;
+  background: #101813;
+  border-radius: 4px;
+  font: 13px/1.4 ui-monospace, monospace;
+}
+.root-theme button { min-height: 40px; padding: 6px 14px; }
+
+html[data-root-theme=linux] body{--ink:#b5f5c8;--accent:#8af0ac;--muted:#94b8a1;--surface:#17261d;--edge:#3e5b46;--glass:#13271ee8;--base:#0c1711;background:#0c1711;color:var(--ink);font-family:ui-monospace,monospace}
+html[data-root-theme=windows] body{--ink:#d7dde6;--accent:#4aa3ff;--muted:#93a1b3;--surface:#0d1117;--edge:#2f3a4a;--glass:#0d1117ee;--base:#0b0f14;background:#0b0f14;color:var(--ink);font-family:Consolas,'Courier New','Lucida Console',monospace;font-variant-ligatures:none}
+html[data-root-theme=windows] :is(section,.card,nav,button,input,select,textarea){font-family:inherit}
+html[data-root-theme=windows] h2:before{content:'C:\\> ';color:var(--accent)}html[data-root-theme] :is(section,.card,nav,button){border-radius:5px}html[data-root-theme] h2:before{content:'> ';color:var(--accent)}
+
+/* Terminal panel: prompt with a block cursor and a clickable one-liner */
+.root-theme__glyph {position: relative}
+.root-theme__glyph::after {content: '▊'; margin-left: 2px; color: currentColor;
+  animation: xk-caret 1.05s steps(1) infinite}
+@keyframes xk-caret {0%,49% {opacity: 1} 50%,100% {opacity: 0}}
+.root-theme__egg {display: block; margin-top: 10px; opacity: .62; cursor: pointer;
+  font: 12px/1.5 ui-monospace, monospace; user-select: none}
+.root-theme__egg::before {content: '# '; opacity: .7}
+
+/* Linux console: phosphor glow + faint CRT scanlines */
+html[data-root-theme=linux] body {text-shadow: 0 0 1px color-mix(in srgb, var(--ink) 45%, transparent)}
+html[data-root-theme=linux] body::after {content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(180deg, #ffffff08 0 1px, transparent 1px 3px); opacity: .5}
+html[data-root-theme=linux] h2::before {content: 'user@weiran:~$ '; color: var(--accent); opacity: .85; font-weight: 500}
+html[data-root-theme=linux] :is(section, .card) {border: 1px solid var(--edge); box-shadow: 0 0 0 1px #00000055 inset}
+
+/* Windows console: crisp grid, blue accent, window chrome */
+html[data-root-theme=windows] body::after {content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% -20%, #4aa3ff14, transparent 60%)}
+html[data-root-theme=windows] :is(section, .card) {border: 1px solid #2f3a4a; box-shadow: 0 1px 0 #ffffff0a inset}
+html[data-root-theme=windows] :is(button, input, select, textarea) {border-radius: 3px}
+html[data-root-theme=windows] nav.bottom-nav {border-radius: 4px; border-color: #2f3a4a}
+html[data-root-theme=windows] .bottom-nav button[aria-current=page] {border-radius: 3px; box-shadow: none; outline: 1px solid #4aa3ff66; outline-offset: -2px}
+
+@media (prefers-reduced-motion: reduce) {.root-theme__glyph::after {animation: none}}
+
+/* Terminal themes use a mono face; give the header its own rhythm so nothing overlaps */
+html[data-root-theme] header h1 {font-size: 1.45rem; line-height: 1.25; margin: 2px 0 4px; letter-spacing: -.01em}
+html[data-root-theme] header h1 span {display: block; font-size: .6em; font-weight: 500; opacity: .72; letter-spacing: .06em}
+html[data-root-theme] header > small {display: block; margin-bottom: 2px; line-height: 1.4}
+html[data-root-theme] header p {margin-top: 4px; line-height: 1.5}
+html[data-root-theme] section > h2::before,
+html[data-root-theme] .card > h2::before {content: none}

@@ -1,0 +1,24 @@
+<resources>
+    <string name="wdg_legacy">Синкэ · Сегодня</string>
+    <string name="wdg_compact">Сегодня · Компактно 2×2</string>
+    <string name="wdg_detail">Сегодня · Подробно 2×3</string>
+    <string name="wdg_small">Расписание дня · 2×2</string>
+    <string name="wdg_tall">Расписание дня · 2×3</string>
+    <string name="wdg_pin">Удерживайте пустое место на экране → Виджеты → Синкэ → %1$s</string>
+    <string name="wdg_sync">Откройте Синкэ для синхронизации</string>
+    <string name="wdg_empty">Расписание не загружено</string>
+    <string name="wdg_off">Сегодня занятий нет</string>
+    <string name="wdg_invalid">Проверьте расписание в Синкэ</string>
+    <string name="wdg_period_name">№%1$s · %2$s</string>
+    <string name="wdg_no_room">Аудитория не указана</string>
+    <string name="wdg_scroll">Листайте · Заголовок открывает расписание</string>
+    <string name="wdg_today">Сегодня</string>
+    <string name="wdg_open">Открыть расписание</string>
+    <string name="wdg_total">Занятий: %1$d · Открыть</string>
+    <string name="wdg_period">№%1$d</string>
+    <string name="wdg_no_time">Время не задано</string>
+    <string name="wdg_free">Окно</string>
+    <string name="wdg_conflict">Конфликт · %1$s</string>
+    <string name="wdg_course_date">Дата: %1$s</string>
+    <string name="wdg_course_period">Пары %1$d–%2$d</string>
+</resources>

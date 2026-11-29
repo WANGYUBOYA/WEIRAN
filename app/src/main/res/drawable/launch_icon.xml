@@ -1,0 +1,3 @@
+<!-- Keep the entire square mark inside Android's circular splash mask. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/xingke_icon" android:inset="27%" />

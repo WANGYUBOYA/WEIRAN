@@ -1,0 +1,100 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- squircle base -->
+    <path android:pathData="M30,4H78C95.7,4 104,12.3 104,30V78C104,95.7 95.7,104 78,104H30C12.3,104 4,95.7 4,78V30C4,12.3 12.3,4 30,4Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="6" android:startY="4"
+                android:endX="102" android:endY="104"
+                android:startColor="#1E4A5E"
+                android:centerColor="#173847"
+                android:endColor="#0C1E2A" />
+        </aapt:attr>
+    </path>
+
+    <!-- rim light -->
+    <path
+        android:pathData="M30,6H78C94.6,6 102,13.4 102,30V78C102,94.6 94.6,102 78,102H30C13.4,102 6,94.6 6,78V30C6,13.4 13.4,6 30,6Z"
+        android:strokeWidth="1.4"
+        android:strokeAlpha="0.55">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="4" android:startY="4"
+                android:endX="104" android:endY="104"
+                android:startColor="#9BE8D9"
+                android:centerColor="#5E9FB0"
+                android:endColor="#0A1620" />
+        </aapt:attr>
+    </path>
+
+    <!-- soft glow behind the book -->
+    <path
+        android:pathData="M22,64C22,44 40,30 54,30C68,30 86,44 86,64C86,80 70,90 54,90C38,90 22,80 22,64Z"
+        android:fillAlpha="0.30">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54" android:centerY="58"
+                android:gradientRadius="38"
+                android:startColor="#7FD8C8"
+                android:endColor="#00101800" />
+        </aapt:attr>
+    </path>
+
+    <!-- book shadow -->
+    <path android:pathData="M20,74C20,70 24,68 30,70H78C84,68 88,70 88,74V82C88,86 84,88 78,86H30C24,88 20,86 20,82Z" android:fillColor="#050F15" android:fillAlpha="0.45"/>
+
+    <!-- open book: left page -->
+    <path android:pathData="M22,42C32,36 44,38 54,46V80C44,72 32,70 22,76Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="22" android:startY="38"
+                android:endX="54" android:endY="80"
+                android:startColor="#FFFBF0"
+                android:endColor="#E8DCC2" />
+        </aapt:attr>
+    </path>
+
+    <!-- open book: right page -->
+    <path android:pathData="M86,42C76,36 64,38 54,46V80C64,72 76,70 86,76Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="86" android:startY="38"
+                android:endX="54" android:endY="80"
+                android:startColor="#FFF6E6"
+                android:endColor="#DCCDAE" />
+        </aapt:attr>
+    </path>
+
+    <!-- spine -->
+    <path android:pathData="M52.4,46H55.6V80H52.4Z" android:fillColor="#C0AE8C"/>
+    <path android:pathData="M53.4,46H54.6V80H53.4Z" android:fillColor="#FFFDF5" android:fillAlpha="0.7"/>
+
+    <!-- text lines -->
+    <path android:pathData="M28,50C35,47 43,48 49,53V55C43,50 35,49 28,52ZM28,58C35,55 43,56 49,61V63C43,58 35,57 28,60ZM28,66C35,63 43,64 49,69V71C43,66 35,65 28,68Z" android:fillColor="#B7A486" android:fillAlpha="0.85"/>
+    <path android:pathData="M80,50C73,47 65,48 59,53V55C65,50 73,49 80,52ZM80,58C73,55 65,56 59,61V63C65,58 73,57 80,60ZM80,66C73,63 65,64 59,69V71C65,66 73,65 80,68Z" android:fillColor="#B7A486" android:fillAlpha="0.85"/>
+
+    <!-- gold star -->
+    <path android:pathData="M78,18L80.9,25.1L88,28L80.9,30.9L78,38L75.1,30.9L68,28L75.1,25.1Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="68" android:startY="18"
+                android:endX="88" android:endY="38"
+                android:startColor="#FFE8B0"
+                android:endColor="#E8A948" />
+        </aapt:attr>
+    </path>
+
+    <!-- accent sparkle -->
+    <path android:pathData="M31,26L32.4,29.6L36,31L32.4,32.4L31,36L29.6,32.4L26,31L29.6,29.6Z" android:fillColor="#9BE8D9" android:fillAlpha="0.92"/>
+</vector>

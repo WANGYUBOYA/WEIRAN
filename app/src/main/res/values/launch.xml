@@ -1,0 +1,14 @@
+<resources>
+    <color name="launch_surface">#F3F7F2</color>
+    <style name="XingkeMain" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/xk_base</item>
+        <item name="android:colorBackground">@color/xk_base</item>
+        <item name="android:colorAccent">@color/xk_accent</item>
+        <item name="android:textColorPrimary">@color/xk_ink</item>
+        <item name="android:textColorSecondary">@color/xk_muted</item>
+        <item name="android:colorButtonNormal">@color/xk_container</item>
+    </style>
+    <style name="XingkeLaunch" parent="XingkeMain">
+        <item name="android:windowBackground">@drawable/launch_window</item>
+    </style>
+</resources>

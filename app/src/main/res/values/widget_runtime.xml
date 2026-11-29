@@ -1,0 +1,24 @@
+<resources>
+    <string name="wdg_legacy">未然 · 今日课程</string>
+    <string name="wdg_compact">今日课表 · 紧凑 2×2</string>
+    <string name="wdg_detail">今日课表 · 详情 2×3</string>
+    <string name="wdg_small">全日时间表 · 2×2</string>
+    <string name="wdg_tall">全日时间表 · 2×3</string>
+    <string name="wdg_pin">长按桌面空白处 → 小部件 → 未然 → %1$s</string>
+    <string name="wdg_sync">打开未然，同步本机课表</string>
+    <string name="wdg_empty">尚未导入课表</string>
+    <string name="wdg_off">今日无课</string>
+    <string name="wdg_invalid">课表暂不可读，点开未然检查</string>
+    <string name="wdg_period_name">第%1$s节　%2$s</string>
+    <string name="wdg_no_room">地点待定</string>
+    <string name="wdg_scroll">上下滑动 · 点标题打开</string>
+    <string name="wdg_today">今日课表</string>
+    <string name="wdg_open">点开课表</string>
+    <string name="wdg_total">共 %1$d 门 · 点开查看</string>
+    <string name="wdg_period">第%1$d节</string>
+    <string name="wdg_no_time">未设时间</string>
+    <string name="wdg_free">空堂</string>
+    <string name="wdg_conflict">冲突 · %1$s</string>
+    <string name="wdg_course_date">日期：%1$s</string>
+    <string name="wdg_course_period">第%1$d–%2$d节</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+    <string name="wdg_legacy">Weiran · Today</string>
+    <string name="wdg_compact">Today · Compact 2×2</string>
+    <string name="wdg_detail">Today · Details 2×3</string>
+    <string name="wdg_small">Day timetable · 2×2</string>
+    <string name="wdg_tall">Day timetable · 2×3</string>
+    <string name="wdg_pin">Long-press home → Widgets → Weiran → %1$s</string>
+    <string name="wdg_sync">Open Weiran to sync</string>
+    <string name="wdg_empty">No timetable yet</string>
+    <string name="wdg_off">No classes today</string>
+    <string name="wdg_invalid">Open Weiran to check your timetable</string>
+    <string name="wdg_period_name">P%1$s · %2$s</string>
+    <string name="wdg_no_room">Room unset</string>
+    <string name="wdg_scroll">Scroll · Tap title to open</string>
+    <string name="wdg_today">Today</string>
+    <string name="wdg_open">Open timetable</string>
+    <string name="wdg_total">Classes: %1$d · Open</string>
+    <string name="wdg_period">P%1$d</string>
+    <string name="wdg_no_time">No time</string>
+    <string name="wdg_free">Free period</string>
+    <string name="wdg_conflict">Clash · %1$s</string>
+    <string name="wdg_course_date">Date: %1$s</string>
+    <string name="wdg_course_period">Periods %1$d–%2$d</string>
+</resources>

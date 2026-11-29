@@ -1,0 +1,22 @@
+.wx-chart { min-width:0; max-width:100%; margin-block:1.1rem; color:var(--ink); }
+.wx-chart h4 { margin:0 0 .35rem; }
+.wx-chart .wx-meta { margin:.2rem 0; font-size:.85rem; color:var(--muted); }
+.wx-scroll { overflow-x:auto; max-width:100%; margin-top:.5rem; border:1px solid var(--edge); border-radius:12px; background:var(--surface); }
+.wx-track { position:relative; }
+.wx-linechart { display:block; width:100%; height:96px; }
+.wx-series { stroke:var(--accent); fill:var(--accent); }
+.wx-series polyline { fill:none; stroke-width:2.5; stroke-linejoin:round; }
+.wx-min { stroke:var(--muted); fill:var(--surface); }
+.wx-min polyline { stroke-dasharray:5 3; }
+.wx-wind polyline, .wx-windMax polyline { stroke-dasharray:2 3; }
+.wx-linechart + .wx-linechart { border-top:1px solid var(--edge); }
+.wx-axis { display:flex; }
+.wx-chart .wx-point { flex:1 0 0; min-width:0; border-radius:8px; margin:2px; padding:4px 1px; line-height:1.3; min-height:48px; }
+.wx-point span { display:block; }
+.wx-tick { font-size:.88rem; }
+.wx-value { font-size:.78rem; font-variant-numeric:tabular-nums; }
+.wx-point:focus-visible { outline:3px solid currentColor; outline-offset:-4px; }
+.wx-chart .wx-detail { margin:.45rem 0; font-size:.92rem; font-weight:650; }
+.wx-chart summary { cursor:pointer; color:var(--accent); padding-block:.45rem; }
+.wx-chart li { margin-block:.3rem; }
+@media (forced-colors:active) { .wx-series { stroke:CanvasText; fill:CanvasText; } .wx-min { fill:Canvas; } }

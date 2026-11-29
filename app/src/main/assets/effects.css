@@ -1,0 +1,143 @@
+.xk-effect-layer {
+  position:fixed; inset:0; z-index:10; overflow:hidden; contain:strict;
+  pointer-events:none; user-select:none; opacity:1;
+  transition:opacity 430ms ease, filter 430ms ease, transform 430ms ease;
+}
+.xk-effect-layer.is-changing {opacity:0; filter:blur(7px); transform:scale(1.015)}
+.xk-effect-layer i {will-change:transform,opacity; backface-visibility:hidden}
+.xk-effect-layer i {
+  position:absolute; top:-24px; width:var(--size); height:var(--size);
+  animation:xk-particle-fall calc(var(--fall-time) * var(--pace)) linear infinite;
+}
+.xk-effect-layer[data-mode=petals] i {height:calc(var(--size)*.56);width:calc(var(--size)*.92);border-radius:82% 18% 76% 24%;background:linear-gradient(145deg,color-mix(in srgb,var(--fx-petal,#f6a9bd),white 52%),var(--fx-petal,#e989a5));box-shadow:inset -1px -1px 2px #8f46622b}
+.xk-effect-layer[data-mode=petals] i[data-shape="1"] {border-radius:70% 30% 64% 36%;transform-origin:center}
+.xk-effect-layer[data-mode=petals] i[data-shape="2"] {height:calc(var(--size)*.48);width:calc(var(--size)*.82);border-radius:55% 45% 70% 30%;background:linear-gradient(35deg,#fff8f2,var(--fx-petal,#f6a9bd))}
+:root {--xk-flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2.2V21.8M3.5 7.1L20.5 16.9M3.5 16.9L20.5 7.1'/%3E%3Cpath d='M12 6.2L9.4 3.6M12 6.2L14.6 3.6M12 17.8L9.4 20.4M12 17.8L14.6 20.4M6.3 9.7L5.2 6.1M6.3 9.7L9.6 9.9M17.7 14.3L18.8 17.9M17.7 14.3L14.4 14.1M6.3 14.3L5.2 17.9M6.3 14.3L9.6 14.1M17.7 9.7L18.8 6.1M17.7 9.7L14.4 9.9'/%3E%3C/g%3E%3C/svg%3E")}
+.xk-effect-layer[data-mode=snow] i {color:var(--fx-snow,#fff);filter:drop-shadow(0 0 var(--glow,3px) color-mix(in srgb,var(--fx-snow,#fff),transparent 32%))}
+.xk-effect-layer[data-mode=snow] i::before {content:'';position:absolute;inset:0;background:currentColor;-webkit-mask:var(--xk-flake) center/contain no-repeat;mask:var(--xk-flake) center/contain no-repeat;animation:xk-snow-spin var(--spin,9s) linear infinite var(--spin-dir,normal)}
+.xk-effect-layer[data-mode=snow] i::after {content:'';position:absolute;inset:26%;border-radius:50%;background:color-mix(in srgb,var(--fx-snow,#fff),transparent 55%)}
+.xk-effect-layer[data-mode=snow] i[data-shape="1"]::before {opacity:.85}
+.xk-effect-layer[data-mode=snow] i[data-shape="2"]::before {display:none}
+.xk-effect-layer[data-mode=snow] i[data-shape="2"] {border-radius:50%;background:radial-gradient(closest-side,currentColor 46%,transparent 78%)}
+@keyframes xk-snow-spin {to {transform:rotate(360deg)}}
+.xk-effect-layer[data-mode=ginkgo] i {height:calc(var(--size)*.76);width:calc(var(--size)*1.12);border-radius:78% 12% 76% 18%;background:linear-gradient(135deg,var(--fx-ginkgo,#edcf78) 0 42%,#fff0b5 45% 49%,var(--fx-ginkgo,#d9aa46) 53%);clip-path:polygon(0 18%,37% 0,55% 18%,100% 0,79% 45%,100% 82%,56% 72%,36% 100%,27% 68%,0 58%)}
+.xk-effect-layer[data-mode=ginkgo] i[data-shape="1"] {filter:hue-rotate(-16deg);transform:scaleX(-1)}
+.xk-effect-layer:is([data-mode=bubbles],[data-mode=confetti]) i {animation-timing-function:cubic-bezier(.34,.03,.72,.98)}
+.xk-effect-layer[data-mode=bubbles] i {border:1px solid color-mix(in srgb,var(--fx-bubble,#a9dce2),white 36%);border-radius:50%;background:radial-gradient(circle at 30% 24%,#ffffffc9 0 8%,transparent 17%),linear-gradient(145deg,color-mix(in srgb,var(--fx-bubble,#a9dce2),transparent 42%),transparent 68%);box-shadow:inset -2px -2px 5px #ffffff52,0 0 5px color-mix(in srgb,var(--fx-bubble,#a9dce2),transparent 54%);animation-name:xk-bubble}
+.xk-effect-layer[data-mode=confetti] i {width:calc(var(--size)*.44);height:calc(var(--size)*.72);background:var(--fx-confetti,#da8e68);border-radius:1px;animation-name:xk-confetti}
+.xk-effect-layer[data-mode=confetti] i[data-shape="1"] {background:var(--fx-petal,#d57b91);border-radius:50%}
+.xk-effect-layer[data-mode=confetti] i[data-shape="2"] {width:calc(var(--size)*.68);height:calc(var(--size)*.25);background:var(--fx-ginkgo,#d8b65b)}
+@keyframes xk-bubble {from{transform:translate3d(0,8vh,0) scale(.75)}50%{transform:translate3d(calc(var(--sway)*.45),-40vh,0) scale(1.04)}to{transform:translate3d(calc(var(--wind)*-.25),-100vh,0) scale(.86)}}
+@keyframes xk-confetti {from{transform:translate3d(0,0,0) rotate(0)}35%{transform:translate3d(var(--sway),34vh,0) rotate(150deg)}to{transform:translate3d(var(--wind),100vh,0) rotate(var(--turn))}}
+@keyframes xk-particle-fall {
+  from {transform:translate3d(0,0,0) rotate(0deg)}
+  30% {transform:translate3d(calc(var(--wind)*.3 + var(--sway)),30vh,0) rotate(calc(var(--turn)*.36)) rotateY(48deg)}
+  65% {transform:translate3d(calc(var(--wind)*.65 - var(--sway)),65vh,0) rotate(calc(var(--turn)*.55)) rotateY(-24deg)}
+  to {transform:translate3d(var(--wind),calc(100vh + 28px),0) rotate(var(--turn))}
+}
+.xk-effect-layer[data-mode=seeds] i {background:repeating-conic-gradient(from -90deg at 50% 64%,#fefcf4 0 5deg,transparent 6deg 16deg);clip-path:polygon(0 20%,23% 4%,54% 0,84% 9%,100% 26%,52% 67%,68% 98%,58% 100%,48% 69%);animation-duration:calc(var(--fall-time)*var(--pace)*1.45)}
+/* Rain: thin slanted streaks. The tier sets length/width/density/fall speed. */
+.xk-effect-layer:is([data-mode=rain],[data-mode=storm]) i {
+  width:var(--rain-width,1px);height:calc(var(--rain-len,14px) + var(--size,6px) * .35);
+  border-radius:999px;background:linear-gradient(180deg,transparent 2%,color-mix(in srgb,var(--accent,#8fb6d8),transparent 20%) 34%,color-mix(in srgb,var(--accent,#9cc3e2),white 8%) 88%,transparent);
+  animation:xk-rain calc(var(--rain-fall,1s) * var(--pace,1)) linear infinite;
+}
+.xk-effect-layer[data-rain=storm] i {background:linear-gradient(180deg,transparent 2%,color-mix(in srgb,var(--ink,#8796aa),transparent 10%) 30%,color-mix(in srgb,var(--accent,#a9c6de),white 12%) 90%,transparent)}
+@keyframes xk-rain {
+  from {transform:translate3d(0,-24px,0) rotate(var(--rain-slant,-2deg))}
+  to {transform:translate3d(var(--rain-shift,0vw),calc(100vh + 30px),0) rotate(var(--rain-slant,-2deg))}
+}
+.xk-effect-layer[data-rain=storm]::before {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 68% 8%,#fdfdff 0%,transparent 62%);
+  opacity:0;animation:xk-flash 13s ease-in-out infinite;
+}
+@keyframes xk-flash {0%,85%,91%,100%{opacity:0} 87%{opacity:.16} 89%{opacity:.05} 94%{opacity:.2}}
+.xk-effect-layer[data-weather] {background:linear-gradient(180deg,var(--fx-sky,transparent),transparent 75%)}
+.xk-effect-layer[data-mode=rain] {--fx-sky:color-mix(in srgb,var(--accent,#7ba8c8),transparent 78%)}
+.xk-effect-layer[data-mode=storm] {--fx-sky:color-mix(in srgb,var(--ink,#46566a),transparent 75%)}
+.xk-effect-layer[data-mode=snow] {--fx-sky:color-mix(in srgb,var(--accent,#9bbbd4),transparent 82%)}
+.xk-effect-layer[data-mode=sunny] {--fx-sky:color-mix(in srgb,var(--accent,#e5bb67),transparent 86%);background:radial-gradient(circle at 87% 9%,color-mix(in srgb,var(--accent,#e5bb67),transparent 30%) 0 3vmin,color-mix(in srgb,var(--accent,#e5bb67),transparent 70%) 7vmin,transparent 32vmin),linear-gradient(var(--fx-sky),transparent 70%)}
+.xk-effect-layer[data-mode=night] {--fx-sky:color-mix(in srgb,var(--theme-text,#586b90),transparent 82%)}
+.xk-effect-layer {--fx-petal:var(--theme-accent,#e99caf);--fx-ginkgo:var(--theme-warm,var(--muted,#d9b85f));--fx-snow:var(--surface,#f7fbff);--fx-bubble:var(--theme-accent,#91cbd5);--fx-confetti:var(--muted,#dc9c68)}
+.xk-effect-layer:is([data-mode=sunny],[data-mode=night]) i {width:calc(var(--size)*.38);height:calc(var(--size)*.38);border-radius:50%;background:#ffe5a1;box-shadow:0 0 7px #ffdd98;top:var(--alt);animation:xk-glimmer calc(var(--fall-time)*var(--pace)) ease-in-out infinite alternate}
+.xk-effect-layer[data-mode=night] i {background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes xk-glimmer {from{transform:translate(0,0) scale(.65);opacity:.2}to{transform:translate(var(--sway),-3vh) scale(1.15);opacity:.8}}
+.xk-effect-layer[data-mode=cloud] {--sky:#9eaec545;--fx-cloud:#c6d3e2}
+.xk-effect-layer[data-mode=fog] {--sky:#acb8c244;--fx-cloud:#c2ccd7}
+/* Cloud bank: eight depth layers plus a hidden low deck for overcast skies. */
+.xk-cloud-bank {position:absolute; inset:0; pointer-events:none; mix-blend-mode:normal}
+.xk-cloud-bank b {
+  position:absolute; display:block; left:var(--x,-30vw); top:var(--y,12vh);
+  width:calc(var(--w,90) * 1vw); height:calc(var(--h,18) * 1vh);
+  filter:blur(var(--blur,12px)) saturate(97%);
+  opacity:var(--op,.3);
+  animation:xk-cloud-drift var(--pace,180s) linear var(--delay,0s) infinite;
+  will-change:transform;
+}
+/* The clipped body carries the silhouette; the wrapper blur softens it. */
+.xk-cloud-bank b > s {
+  position:absolute; inset:0; display:block;
+  background:
+    radial-gradient(ellipse 20% 40% at 10% 68%, color-mix(in srgb,var(--fx-cloud,#c8d5e3),white 42%) 0 36%, transparent 72%),
+    radial-gradient(ellipse 22% 46% at 26% 46%, color-mix(in srgb,var(--fx-cloud,#c8d5e3),white 24%) 0 38%, transparent 74%),
+    radial-gradient(ellipse 18% 36% at 42% 32%, color-mix(in srgb,var(--fx-cloud,#c8d5e3),white 50%) 0 34%, transparent 72%),
+    radial-gradient(ellipse 22% 42% at 58% 40%, color-mix(in srgb,var(--fx-cloud,#c8d5e3),white 14%) 0 38%, transparent 76%),
+    radial-gradient(ellipse 18% 34% at 74% 54%, color-mix(in srgb,var(--fx-cloud,#c8d5e3),white 36%) 0 36%, transparent 74%),
+    radial-gradient(ellipse 16% 30% at 88% 70%, color-mix(in srgb,var(--fx-cloud,#c8d5e3),white 48%) 0 32%, transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb,var(--fx-cloud,#c8d5e3),white 22%) 0%, color-mix(in srgb,var(--fx-cloud,#c8d5e3) 90%,#8ea3ba 10%) 60%, color-mix(in srgb,var(--fx-cloud,#c8d5e3) 70%,#93a7bd 30%) 88%, transparent 100%);
+  clip-path:polygon(2% 84%,0% 64%,7% 46%,18% 40%,22% 24%,34% 16%,45% 22%,52% 10%,63% 14%,71% 28%,82% 32%,90% 46%,98% 62%,100% 84%,86% 92%,64% 97%,42% 98%,20% 93%);
+}
+.xk-cloud-bank b[data-shape="1"] > s {clip-path:polygon(0% 86%,2% 60%,11% 42%,23% 38%,27% 16%,40% 6%,52% 18%,58% 34%,72% 36%,83% 22%,94% 38%,100% 60%,100% 86%,86% 94%,60% 98%,34% 96%,14% 94%)}
+.xk-cloud-bank b[data-shape="2"] > s {clip-path:polygon(0% 82%,5% 62%,15% 54%,19% 38%,31% 32%,43% 40%,51% 28%,63% 32%,70% 46%,82% 50%,92% 62%,100% 78%,96% 92%,70% 96%,44% 98%,20% 94%,4% 90%)}
+.xk-cloud-bank b::after {content:''; position:absolute; inset:44% 14% 2% 10%; border-radius:50% 50% 46% 54% / 64% 62% 38% 36%;
+  background:radial-gradient(50% 60% at 50% 60%, color-mix(in srgb,var(--fx-cloud,#b7c5d6) 74%,#7d92aa 26%) 0 48%, transparent 80%);
+  filter:blur(8px); opacity:.55}
+.xk-cloud-bank b[data-deck] {display:none}
+.xk-effect-layer[data-overcast] .xk-cloud-bank b[data-deck] {display:block}
+.xk-effect-layer[data-overcast] .xk-cloud-bank b {
+  opacity:calc(var(--op,.3) * 1.22);
+  filter:blur(calc(var(--blur,12px) * 1.1)) saturate(86%);
+}
+/* A translucent veil keeps an overcast deck heavy without turning it opaque. */
+.xk-cloud-bank::after {content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, color-mix(in srgb,var(--fx-cloud,#dfe7f1),transparent 46%) 0%, color-mix(in srgb,var(--fx-cloud,#dfe7f1),transparent 68%) 55%, transparent 82%);
+  opacity:0; transition:opacity 700ms ease}
+.xk-effect-layer[data-overcast] .xk-cloud-bank::after {opacity:.38}
+.xk-effect-layer[data-mode=fog] .xk-cloud-bank b {filter:blur(calc(var(--blur,12px) * 1.7)) saturate(62%); opacity:calc(var(--op,.3) * .82)}
+.xk-effect-layer[data-mode=fog] {--fx-cloud:#d5dbe2}
+@keyframes xk-cloud-drift {
+  from {transform:translate3d(0,0,0) rotate(var(--tilt,-1deg)) scaleY(var(--stretch,1))}
+  50% {transform:translate3d(calc(50vw + var(--w,90) * .5vw),calc(var(--stretch,1) * 1vh),0) rotate(calc(var(--tilt,-1deg) * 1.6)) scaleY(var(--stretch,1))}
+  to {transform:translate3d(calc(100vw + (var(--w,90) * 1vw)),0,0) rotate(var(--tilt,-1deg)) scaleY(var(--stretch,1))}
+}
+/* Overcast colour lives on the layer, not on each puff, so mist stays airy. */
+.xk-effect-layer[data-overcast] {--fx-cloud:#b7c5d6}
+.xk-fx-preview {display:none!important;position:fixed;z-index:50;bottom:calc(5.4rem + env(safe-area-inset-bottom,0px));right:.65rem;max-width:calc(100% - 1.3rem);box-sizing:border-box;display:flex;align-items:center;gap:.6em;padding:.35em .55em .35em .85em;background:var(--surface,#20334f);color:var(--ink,#fff);border-radius:.65rem;box-shadow:0 2px 10px #18253635;font:600 .82rem/1.35 system-ui;pointer-events:none;opacity:0;animation:xk-preview-in 360ms ease-out forwards}
+@keyframes xk-preview-in {to{opacity:1;transform:translateY(0)}from{opacity:0;transform:translateY(6px)}}
+.xk-fx-preview button {pointer-events:auto;min-height:44px;background:white;color:#20334f;border:0;border-radius:.7rem;padding:.4em .65em;font:inherit}
+@media (prefers-reduced-motion:reduce) { .xk-fx-preview {display:none!important} .xk-effect-layer {animation:none!important;transition:none!important} .xk-effect-layer i, .xk-cloud-bank b, .xk-effect-layer::before {animation:none!important} }
+@media (prefers-reduced-motion:no-preference) and (max-width:600px) { .xk-effect-layer i {will-change:auto} }
+@media (prefers-reduced-motion:reduce) { .xk-effect-settings :focus-visible {scroll-margin:1rem} }
+.xk-effect-settings {min-width:0; margin:12px 0; padding:12px; border:1px solid currentColor; border-radius:12px}
+.xk-effect-settings legend {padding:0 6px; font-weight:bold}
+.xk-effect-settings label {display:flex; align-items:center; gap:.65em; margin:8px 0}
+.xk-effect-settings input[type=range],.xk-effect-settings select {width:auto; min-width:0; flex:1; min-height:36px}
+.xk-effect-settings :focus-visible {outline:2px solid currentColor; outline-offset:2px}
+.xk-effect-settings [role=status] {display:block; margin-top:8px}
+/* Bubbles rise from the bottom */
+.xk-effect-layer[data-mode=bubbles] i {width:calc(var(--size)*3.4); height:calc(var(--size)*3.4); top:auto; bottom:-10vh; animation-name:xk-bubble-rise; animation-duration:calc(var(--fall-time)*1.6); animation-timing-function:linear}
+@keyframes xk-bubble-rise {from {transform:translate3d(0,0,0) scale(.6); opacity:0}
+  12% {opacity:.85}
+  60% {transform:translate3d(calc(var(--sway)*.6),-58vh,0) scale(1)}
+  to {transform:translate3d(var(--wind),-108vh,0) scale(1.08); opacity:0}}
+/* Reduced motion keeps the shapes, frozen and spread out, but plays nothing. */
+.xk-effect-layer[data-static] i {animation:none!important; top:var(--alt,20vh); transform:none}
+.xk-effect-layer[data-static]:is([data-mode=rain],[data-mode=storm]) i {transform:rotate(var(--rain-slant,-2deg))}
+.xk-effect-layer[data-static] .xk-cloud-bank b {animation:none!important}
+.xk-effect-layer[data-static]::before {animation:none!important; opacity:0}
+/* Scene swap: the old weather dissipates, then the new one fades in. */
+.xk-effect-layer.is-changing .xk-cloud-bank b {opacity:0!important; filter:blur(calc(var(--blur,12px) * 2)); transform:translate3d(14vw,0,0) scale(1.06); transition:opacity 430ms ease, transform 430ms ease, filter 430ms ease}
+.xk-effect-layer.is-entering {animation:xk-scene-in 560ms cubic-bezier(.22,.61,.36,1) both}
+@keyframes xk-scene-in {from {opacity:0; filter:blur(9px); transform:scale(1.02)} to {opacity:1; filter:none; transform:none}}
+@media (prefers-reduced-motion:reduce) {.xk-effect-layer {transition:none} .xk-effect-layer.is-entering {animation:none}}

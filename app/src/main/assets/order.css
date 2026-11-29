@@ -1,0 +1,15 @@
+.order-list {display:grid;gap:8px}
+.order-row {position:relative;display:flex;gap:.3rem;align-items:center;min-height:48px;padding:3px 5px;border:1px solid var(--edge);border-radius:12px;background:var(--surface)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  body:not(.solid) .order-row {background:var(--glass);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+}
+.order-name {flex:1;min-width:0;overflow-wrap:anywhere}
+.order-grip {flex:0 0 44px;min-height:44px;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;color:var(--accent);font-size:1.35rem}
+.order-dragging {outline:2px dashed var(--accent)}
+.order-dragging .order-grip {cursor:grabbing}
+.order-row[data-drop]::after {content:'';position:absolute;left:0;right:0;height:3px;background:var(--accent);pointer-events:none}
+.order-row[data-drop=before]::after {top:-6px}
+.order-row[data-drop=after]::after {bottom:-6px}
+.order-row button {font-size:.85rem;flex-shrink:0;padding-inline:.45rem}
+.order-row button:disabled {opacity:.45}
+.order-list + small {display:block}
