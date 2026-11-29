@@ -200,7 +200,8 @@ public class TodayWidget extends AppWidgetProvider {
         if (s == Style.COMPACT) return when + "　" + name;
         if (s == Style.DETAIL) return name + "\n" + when + (room.isEmpty() ? "" : " · " + room);
         // Two lines keep a long classroom readable instead of squeezing it to one clipped line.
-        return when + "　" + name + (room.isEmpty() ? "" : "\n" + room);
+        // Time and course share the first line; the classroom gets the next one.
+        return when + "  " + name + (room.isEmpty() ? "" : "\n" + room);
     }
     private static void render(Context ctx, AppWidgetManager manager, int[] ids, Style s, Day day) {
         RemoteViews views = new RemoteViews(ctx.getPackageName(), s.layout);
