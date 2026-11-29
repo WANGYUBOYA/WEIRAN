@@ -189,6 +189,26 @@ public class TodayWidget extends AppWidgetProvider {
         }
         return result;
     }
+    private static String timeOf(Context ctx, JSONObject course) {
+        int start = course.optInt("start"), end = course.optInt("end");
+        String from = course.optString("timeStart"), to = course.optString("timeEnd");
+        if (!from.isEmpty() && !to.isEmpty()) return from + "–" + to;
+        String period = start == end ? String.valueOf(start) : start + "–" + end;
+        return ctx.getString(R.string.wdg_period_only, period);
+    }
+
+    private static String dayLabel(Context ctx, Day day) {
+        java.util.Calendar now = java.util.Calendar.getInstance();
+        String today = String.format(java.util.Locale.ROOT, "%04d-%02d-%02d",
+                now.get(java.util.Calendar.YEAR), now.get(java.util.Calendar.MONTH) + 1, now.get(java.util.Calendar.DAY_OF_MONTH));
+        if (today.equals(day.date)) return ctx.getString(R.string.wdg_today);
+        now.add(java.util.Calendar.DAY_OF_MONTH, 1);
+        String tomorrow = String.format(java.util.Locale.ROOT, "%04d-%02d-%02d",
+                now.get(java.util.Calendar.YEAR), now.get(java.util.Calendar.MONTH) + 1, now.get(java.util.Calendar.DAY_OF_MONTH));
+        if (tomorrow.equals(day.date)) return ctx.getString(R.string.wdg_tomorrow);
+        return day.date.length() >= 10 ? day.date.substring(5) : day.date;
+    }
+
     private static String row(Context ctx, Day day, int index, Style s) {
         if (day.courses.isEmpty()) return day.legacy.get(index);
         JSONObject c = day.courses.get(index); int start = c.optInt("start"), end = c.optInt("end");
@@ -230,7 +250,8 @@ public class TodayWidget extends AppWidgetProvider {
             manager.notifyAppWidgetViewDataChanged(ids, R.id.timeline_list);
             return;
         }
-        views.setTextViewText(R.id.widget_title, ctx.getString(s == Style.LEGACY ? R.string.wdg_legacy : R.string.wdg_today) + " · " + weekday
+        String label = s == Style.LEGACY ? ctx.getString(R.string.wdg_legacy) : dayLabel(ctx, day);
+        views.setTextViewText(R.id.widget_title, label + " · " + weekday
                 + (day.count > 0 ? " · " + ctx.getString(R.string.wdg_count_title, day.count) : ""));
         String footer = ctx.getString(R.string.wdg_open);
         views.removeAllViews(R.id.widget_courses);
@@ -252,11 +273,17 @@ public class TodayWidget extends AppWidgetProvider {
                     views.setTextViewText(R.id.widget_courses, body.toString());
                 }
             } else {
+                int[] tints = {R.drawable.widget_card_1, R.drawable.widget_card_2, R.drawable.widget_card_3,
+                        R.drawable.widget_card_4, R.drawable.widget_card_5, R.drawable.widget_card_6};
                 for (int i = 0; i < n; i++) {
                     JSONObject course = day.courses.get(i);
-                    RemoteViews item = new RemoteViews(ctx.getPackageName(), R.layout.widget_course_row);
-                    item.setTextViewText(R.id.widget_course_text, row(ctx, day, i, s));
-                    item.setOnClickPendingIntent(R.id.widget_course_text, openCourse(ctx, course, i));
+                    RemoteViews item = new RemoteViews(ctx.getPackageName(), R.layout.widget_course_card);
+                    item.setTextViewText(R.id.widget_card_name, course.optString("name"));
+                    item.setTextViewText(R.id.widget_card_time, timeOf(ctx, course));
+                    String room = course.optString("room").trim();
+                    item.setTextViewText(R.id.widget_card_room, room.isEmpty() ? ctx.getString(R.string.wdg_no_room) : room);
+                    item.setInt(R.id.widget_card_root, "setBackgroundResource", tints[Math.abs(course.optString("name").hashCode()) % tints.length]);
+                    item.setOnClickPendingIntent(R.id.widget_card_root, openCourse(ctx, course, i));
                     views.addView(R.id.widget_courses, item);
                 }
             }
