@@ -120,4 +120,5 @@
     <string name="perm_exact_body">允许后，考试与倒数的准点提醒才能按时到达；不允许也能正常使用其他功能。</string>
     <string name="perm_exact_open">去开启</string>
     <string name="perm_later">稍后</string>
+    <string name="wdg_tomorrow">明日课表</string>
 </resources>
