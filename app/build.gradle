@@ -7,7 +7,7 @@ android {
         applicationId 'org.hmustudent.pocket'
         minSdk 24
         targetSdk 35
-        versionCode 30
-        versionName '0.67.78'
+        versionCode 31
+        versionName '0.67.79'
     }
 }
